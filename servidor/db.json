@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "nombre": "john",
+      "documento": "12345",
+      "id": 1
+    },
+    {
+      "id": 2,
+      "nombre": "carlos ",
+      "documento": "9898"
+    },
+    {
+      "nombre": "manuel",
+      "documento": "985214",
+      "id": 3
+    },
+    {
+      "nombre": "carlos",
+      "documento": "547874",
+      "id": 4
+    },
+    {
+      "nombre": "Camilo",
+      "documento": "9874",
+      "id": 5
+    },
+    {
+      "nombre": "Manuela",
+      "documento": "6541",
+      "id": 6
+    },
+    {
+      "nombre": "Paulo",
+      "documento": "8745",
+      "id": 9
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#root {
+  width: 600px;
+  margin: 0 auto;
+  background-color: #e5e4e4;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#root > form {
+  padding: 12px 0px;
+  border-bottom: solid 1px #c4c4c4;
+}
+
+#listado > div {
+  display: flex;
+  gap: 8px;
+}
