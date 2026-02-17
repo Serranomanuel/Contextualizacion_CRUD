@@ -3,6 +3,7 @@ const nombre = document.querySelector('#nombre')
 const identificador = document.querySelector('#identificador')
 const documento = document.querySelector('#documento');
 const listado = document.querySelector('#listado');
+let tareaSeleccionada;
 // Métodos
 const crearUsuario = async (nombre, documento) => {
   const solicitud = await fetch('http://localhost:3000/users', {
@@ -36,6 +37,8 @@ const crearListado = (usuarios) => {
     documento.textContent = usuario.documento;
     editar.textContent = "Editar"
     eliminar.textContent = "Eliminar"
+    nombre.classList.add('nombre')
+    documento.classList.add('documento')
     eliminar.classList.add('eliminar')
     editar.classList.add('editar')
     div.setAttribute("data-id", usuario.id);
@@ -54,6 +57,8 @@ const actualizarListado = (usuario) => {
   documento.textContent = usuario.documento;
   nombre.textContent = usuario.nombre;
   documento.textContent = usuario.documento;
+  nombre.classList.add('nombre')
+  documento.classList.add('documento')
   editar.textContent = "Editar"
   eliminar.textContent = "Eliminar"
   editar.classList.add('editar')
@@ -87,16 +92,14 @@ const actualizarUsuario = async (id, nombre, documento) => {
     })
   });
   const data = await solicitud.json();
-  console.log(data);
-
+  return data;
 }
 
 const eliminarUsuario = async (id) => {
   const solicitud = await fetch(`http://localhost:3000/users/${id}`, {
     method: 'DELETE',
   });
-  console.log(solicitud);
-
+  return solicitud.ok;
 }
 
 // Eventos
@@ -113,14 +116,17 @@ document.addEventListener('click', async (e) => {
 
   if (eliminar != null) {
     let elemento = eliminar.closest('div');
+    tareaSeleccionada = elemento;
     let pregunta = confirm("¿Esta seguro de eliminar el registro?")
     if (pregunta) {
-      eliminarUsuario(elemento.dataset.id)
+      if (eliminarUsuario(elemento.dataset.id))
+        tareaSeleccionada.remove();
     }
   }
 
   if (editar != null) {
     let elemento = editar.closest('div');
+    tareaSeleccionada = elemento;
     let usuario = await buscarUsuario(elemento.dataset.id)
     llenarFormulario(usuario)
   }
@@ -141,13 +147,16 @@ formulario.addEventListener('submit', async (e) => {
   }
   if (identificador.value) {
     respuesta = await actualizarUsuario(identificador.value, nombre.value, documento.value);
+    let pNombre = tareaSeleccionada.querySelector('.nombre');
+    let pDocumento = tareaSeleccionada.querySelector('.documento');
+    pNombre.textContent = respuesta.nombre;
+    pDocumento.textContent = respuesta.documento;
   } else {
     respuesta = await crearUsuario(nombre.value, documento.value);
+    actualizarListado(respuesta)
   }
-
   if (respuesta.nombre != "") {
     formulario.reset();
   }
 
-  actualizarListado(respuesta)
 });
